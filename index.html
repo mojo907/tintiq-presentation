@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,400..700&family=Archivo:wght@400;500;700;800&display=swap">
 <style>
 /* VOICE: confident prestige-beauty pitch, consulting rigour; every claim backed by audit data
-   IDEA: a Sephora-style black & white editorial lookbook, with a rose accent and real campaign photography
-   PICTURE: full-bleed campaign photos, product hero, persona portrait, live charts
+   IDEA: a Sephora-style black & white editorial lookbook, with a rose accent and campaign photography
+   PICTURE: full-bleed campaign photos, product page mock-ups, persona portrait, live charts
    COLOUR: ink black, paper white, hot rose accent, nude skin tones; TYPE: Bodoni Moda + Archivo
    LAYOUT: alternating full-bleed photo slides, split photo/data slides and dark data slides */
 :root{color-scheme:light;--ink:#0E0A0B;--paper:#FAF7F5;--rose:#E0115F;--blush:#F8D6E1;--nude:#E8C3A5;--grey:#5C5257;--line:#E4DCDF}
@@ -27,44 +27,38 @@ h3{margin:0;font-size:19px;line-height:1.25;font-weight:800}p{margin:0}
 .slide.back{transform:translateX(-60px) scale(.985)}
 .slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .7s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1),visibility 0s 0s;z-index:3}
 .slide .photo img{transform:scale(1.08);transition:transform 6s ease-out}.slide.cur .photo img{transform:scale(1)}
-.frag{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,.8,.2,1),transform .55s cubic-bezier(.22,.8,.2,1)}.frag.vis{opacity:1;transform:none}
-#ab .abt span{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .5s ease,margin .5s}#ab .abt.open span{max-height:80px;opacity:1}
-.ctl button,.dbtn,.abt,.box{transition:background-color .35s,color .35s,border-color .35s}
-.steps{display:flex;gap:5px}.steps i{width:7px;height:7px;border-radius:50%;background:#4A3E43;transition:background .3s,transform .3s}.steps i.on{background:var(--rose);transform:scale(1.25)}
-.vb{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:scaleY(0)}}
-.vb:hover,.bar:hover .f{filter:brightness(1.15)}
-.dn{animation:dash 1.6s .2s cubic-bezier(.2,.8,.2,1) both}@keyframes dash{from{stroke-dasharray:0 490}}
-.pd circle{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}.pd text{animation:fadein .6s both}
-@keyframes pop{from{transform:scale(0)}}@keyframes fadein{from{opacity:0}}
-.pd{cursor:pointer}.pd:hover circle{filter:brightness(1.2)}
-.hint{font-size:12px;color:#A99CA2;white-space:nowrap}
 .slide>.in{max-width:1280px;width:100%;margin:auto;display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
+.frag{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,.8,.2,1),transform .55s cubic-bezier(.22,.8,.2,1)}.frag.vis{opacity:1;transform:none}
+.ctl button,.dbtn,.box{transition:background-color .35s,color .35s,border-color .35s}
 .dark{background:var(--ink);color:#fff}.dark .lede,.dark .small{color:#CFC4C8}
-.rosebg{background:var(--rose);color:#fff}.rosebg h2 i{color:#fff;opacity:.85}
+.rosebg{background:var(--rose);color:#fff}.rosebg .box{color:var(--ink)}.rosebg .box.k{color:#fff}.rosebg h2 i{color:#fff;opacity:.85}
 .kick{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
-.dark .kick{color:#FF5C95}.rosebg .kick{color:#FFE1EA}.rosebg .box .kick{color:var(--rose)}.box.r .kick,.rosebg .box.r .kick{color:#FFE1EA}
+.dark .kick{color:#FF5C95}.rosebg .kick{color:#FFE1EA}.rosebg .box .kick{color:var(--rose)}.box.r .kick,.rosebg .box.r .kick{color:#FFE1EA}.box.k .kick{color:#FF5C95}
 .lede{font-size:clamp(17px,1.4vw,20px);color:var(--grey);max-width:68ch}
 .small{font-size:14.5px;color:var(--grey)}
 .g{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .box{background:#fff;border:1px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:8px}
 .dark .box{background:#1A1416;border-color:#33282C}.box.r{background:var(--rose);border-color:var(--rose);color:#fff}.box.r .small{color:#FFE1EA}.box.k{background:var(--ink);border-color:var(--ink);color:#fff}.box.k .small{color:#CFC4C8}
 .num{font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(34px,3.6vw,54px);line-height:1;white-space:nowrap}
-.num.c{color:var(--rose)}.dark .num.c{color:#FF5C95}
+.num.c{color:var(--rose)}.dark .num.c,.box.k .num.c{color:#FF5C95}
 .photo{position:absolute;inset:0;z-index:0}.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .shade{position:absolute;inset:0;z-index:1}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
 .pic{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-.cap{font-size:12px;color:var(--grey);font-style:italic}.dark .cap,.on-photo .cap{color:#D8CDD1}
+.cap{font-size:12px;color:var(--grey);font-style:italic}.dark .cap,.on-photo .cap{color:#D8CDD1}.rosebg .cap{color:#FFE1EA}
 .ctl{display:flex;gap:6px;flex-wrap:wrap}
 .ctl button{font:700 13.5px Archivo,sans-serif;border:1.5px solid var(--ink);background:transparent;color:inherit;padding:9px 16px;cursor:pointer;min-height:40px;letter-spacing:.02em}
 .dark .ctl button{border-color:#fff}
 .ctl button.on{background:var(--rose);border-color:var(--rose);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 66px;align-items:center;gap:10px;font-size:14.5px;padding:4px 0}
-.bar .t{height:20px;background:rgba(128,110,118,.15)}.bar .f{height:100%;background:var(--rose);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}.bar.d .f{background:#8E7F86}.dark .bar.d .f{background:#7A6A71}
-.bar b{text-align:right;white-space:nowrap}
-.fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 66px;align-items:center;gap:10px;font-size:14.5px;padding:5px 0}
+.bar .t{height:22px;background:rgba(128,110,118,.15)}.bar .f{height:100%;background:var(--rose);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}.bar.d .f{background:#8E7F86}.dark .bar.d .f{background:#7A6A71}
+.bar b{text-align:right;white-space:nowrap}.bar:hover .f{filter:brightness(1.15)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.vb{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:scaleY(0)}}.vb:hover{filter:brightness(1.2)}
+.dn{animation:dash 1.6s .2s cubic-bezier(.2,.8,.2,1) both}@keyframes dash{from{stroke-dasharray:0 490}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.slide.seen .an{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.slide.seen .an2{animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}.slide.seen .an3{animation:up .7s .3s cubic-bezier(.2,.8,.2,1) both}
 .top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(3vw,14px);color:#0E0A0B;pointer-events:none;transition:color .6s}
 .top b{font-family:'Bodoni Moda',serif;font-size:20px;letter-spacing:.06em}
 .top span{margin-left:auto;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
@@ -73,20 +67,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 .nav button.on{background:var(--rose);border-color:var(--rose)}
 .prog{flex:1;height:3px;background:#3A3034}.prog i{display:block;height:100%;background:var(--rose);width:0;transition:width .4s}
 .cnt{font-weight:700;font-size:14px;white-space:nowrap}
+.steps{display:flex;gap:5px}.steps i{width:7px;height:7px;border-radius:50%;background:#4A3E43;transition:background .3s,transform .3s}.steps i.on{background:var(--rose);transform:scale(1.25)}
+.hint{font-size:12px;color:#A99CA2;white-space:nowrap}
 .notes{position:fixed;right:max(3vw,14px);bottom:70px;width:min(460px,calc(100vw - 28px));max-height:48vh;overflow:auto;background:#fff;color:var(--ink);border-top:4px solid var(--rose);padding:18px 20px;z-index:7;font-size:15.5px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .notes.on{display:block}.notes b{display:block;color:var(--rose);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13.5px;padding:7px 11px;opacity:0;transition:opacity .15s;z-index:9;border-left:3px solid var(--rose)}
-@keyframes up{from{opacity:0;transform:translateY(22px)}}
-.slide.seen .an{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.slide.seen .an2{animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}.slide.seen .an3{animation:up .7s .3s cubic-bezier(.2,.8,.2,1) both}
 @media(max-width:860px){.split,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.bar{grid-template-columns:96px minmax(0,1fr) 58px}.navx{display:none}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.bar{grid-template-columns:90px minmax(0,1fr) 58px}.navx{display:none}}
 </style>
 <header class="top"><b>TINTIQ</b><span id="secname"></span></header>
 <main class="deck" id="deck">
 
 <!-- 1 COVER -->
-<section class="slide dark on-photo" data-s="Context" data-n="Good morning. Imagine two sisters, one bathroom mirror, one makeup bag, and two completely different skin tones. That moment is the starting point of our proposal. We are Shana and Tamara, and today we present TINTIQ: an adaptive makeup range for Sephora Spain, and above all, how we would measure and optimise its launch on Sephora.es using the data from our website audit.">
-<div class="photo"><img src="img/hero.jpg" alt="Two sisters with different skin tones laughing in front of a mirror, sharing one makeup compact"></div>
+<section class="slide dark on-photo" data-s="Context" data-n="Good morning. Imagine two friends, one bathroom mirror, one makeup bag, and two completely different skin tones. That moment is the starting point of our proposal. We are Shana and Tamara, and today we present TINTIQ: an adaptive makeup range for Sephora Spain, and above all, how we would measure and optimise its launch on Sephora.es using the data from our website audit.">
+<div class="photo"><img src="img/hero.jpg" alt="Two friends with different skin tones laughing in front of a mirror, sharing one makeup compact"></div>
 <div class="shade" style="background:linear-gradient(90deg,rgba(14,10,11,.88) 0%,rgba(14,10,11,.55) 45%,rgba(14,10,11,0) 75%)"></div>
 <div class="in" style="justify-content:flex-end;margin:auto 0 0">
 <p class="kick an">Sephora.es · New product launch · Metrics &amp; analytics proposal</p>
@@ -97,21 +91,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 </div>
 </section>
 
-<!-- 2 EXEC SUMMARY -->
-<section class="slide dark" data-s="Context" data-n="Our story in one slide. The problem: Sephora.es attracts a lot of traffic, but visitors leave faster than the industry average, and social media barely drives visits. The opportunity: shade mismatch is one of the biggest fears in buying makeup online. Our answer: TINTIQ, an adaptive range, launched mobile-first, with a measurement system that tracks every step from the first video view to the repeat purchase. The so-what: we do not just launch a product, we use the launch to fix the engagement problem the audit found.">
-<div class="in">
-<p class="kick">Executive summary</p>
-<h2 style="max-width:20ch">Sephora.es wins attention, but <i>loses it too fast.</i> TINTIQ turns that into a measurable launch.</h2>
-<div class="g g3">
-<div class="box an"><p class="kick">The problem</p><h3>Strong traffic, weak engagement</h3><p class="small">7.425M visits in three months, yet shorter visits, fewer pages and higher bounce than the beauty industry. Social drives only 3.18% of traffic.</p></div>
-<div class="box an2"><p class="kick">The idea</p><h3>One range that adapts to every complexion</h3><p class="small">TINTIQ answers the core online-makeup fear, shade mismatch, with an emotional sisters’ campaign: “What’s mine is yours.”</p></div>
-<div class="box r an3"><p class="kick">The so-what</p><h3>A launch that also fixes the funnel</h3><p class="small">Mobile-first page, five UX fixes, UTM-tracked channels, A/B tests and weekly decision rules tied to one goal: completed purchases of the set.</p></div>
-</div>
-</div>
-</section>
-
-<!-- 3 BRAND -->
-<section class="slide" data-s="Context" data-n="Sephora is a leading beauty retailer. Europe is its second largest market after North America, with more than 860 points of sale. Spain has over 120 stores and 328.59 million euros of sales in 2024, about 2.15% of worldwide sales of nearly 17 billion dollars. We benchmark against Douglas, the premium perfume-led retailer, and Druni, the mass-market value player. Sephora sits in between, so every launch result has to be read against these two rivals.">
+<!-- 2 BRAND -->
+<section class="slide" data-s="Context" data-n="Sephora is a leading beauty retailer. Europe is its second largest market after North America, with more than 860 points of sale. Spain has over 120 stores and 328.6 million euros of sales in 2024, about 2.15% of Sephora's worldwide sales. We benchmark against Douglas, the premium perfume-led retailer, and Druni, the mass-market value player. Sephora sits in between, so every launch result has to be read against these two rivals.">
 <div class="in"><div class="split" style="align-items:stretch">
 <div style="position:relative;min-height:440px"><img class="pic an" src="img/store.jpg" alt="Modern black and white beauty store interior with women testing makeup" style="position:absolute;inset:0"><p class="cap" style="position:absolute;bottom:8px;left:10px;color:#fff">Illustrative store image (AI-generated)</p></div>
 <div style="display:flex;flex-direction:column;gap:18px;justify-content:center">
@@ -121,114 +102,99 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 <div class="box an"><span class="num">860+</span><p class="small">points of sale in Europe, its #2 market</p></div>
 <div class="box an2"><span class="num">120+</span><p class="small">stores in Spain, plus e-commerce</p></div>
 <div class="box k an2"><span class="num">€328.6M</span><p class="small">Spanish sales, 2024</p></div>
-<div class="box an3"><span class="num c">2.15%</span><p class="small">of ~$17B worldwide sales</p></div>
+<div class="box an3"><span class="num c">2.15%</span><p class="small">of Sephora’s worldwide sales</p></div>
 </div>
 <div class="g g2"><div><h3>vs Douglas.es</h3><p class="small">Premium, perfume-led niche</p></div><div><h3>vs Druni.es</h3><p class="small">Mass market, every price point</p></div></div>
 <p class="cap">Sources: Sephora (2026); Statista (2026).</p>
 </div></div></div>
 </section>
 
-<!-- 4 TRAFFIC -->
-<section class="slide" data-s="Context" data-n="Between August and October Sephora.es had 7.425 million visits. September peaked at 2.932 million: the advent calendar campaign plus the back-to-routine season. Switch to unique visitors: roughly half the visits are repeat visits, so people come back. Year over year, October traffic share is up 2.65%, so the weekly dips hide real growth. And 7.9 to 9.7% of the audience uses several devices, a high-intent group to retarget.">
+<!-- 3 AUDIT: TRAFFIC & ENGAGEMENT -->
+<section class="slide dark" data-s="Context" data-n="Our audit, August to October: Sephora.es had 7.425 million visits, so attention is not the problem. Engagement is. Press the arrow to compare Sephora with the beauty industry average: bounce is 48.5% against 43.39%, visits last 2 minutes 21 against 3 minutes 34, and people see 4.17 pages against 4.96. And 86.2% of visits are on mobile, so the launch must be designed for the phone first.">
 <div class="in">
-<p class="kick">Audit · Traffic</p>
-<h2><i>7.425M</i> visits in three months, and they come back</h2>
-<div class="g" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
-<div class="box"><div class="ctl" id="vt"><button class="on" data-k="v">Monthly visits</button><button data-k="u">Unique visitors</button></div><div class="fig" id="vfig"><svg role="img" aria-label="Bar chart of monthly visits or unique visitors"></svg></div></div>
-<div style="display:flex;flex-direction:column;gap:16px">
-<div class="box k"><span class="num" style="color:#FF5C95">2.932M</span><p class="small">September peak, driven by the advent calendar campaign</p></div>
-<div class="box"><span class="num c">+2.65%</span><p class="small">October traffic share vs 2025: growth behind weekly dips</p></div>
-<div class="box"><span class="num">7.9–9.7%</span><p class="small">cross-device visitors: a high-intent retargeting pool</p></div>
-</div></div>
-<p class="cap">Source: Similarweb, Sephora.es, Aug–Oct 2026 (A1–A3, A8, A9).</p>
-</div>
-</section>
-
-<!-- 5 ENGAGEMENT -->
-<section class="slide dark" data-s="Context" data-n="This is the central problem. Visits last 2 minutes 21 against 3 minutes 34 for the beauty industry, people see 4.17 pages against 4.96, and bounce is 48.5% against 43.39%. Click through the three metrics. On bounce, Sephora does better than Douglas but worse than Druni: the more premium the offer, the more hesitation. And 86.2% of visits are on mobile. So any launch must be designed for the phone first.">
-<div class="in">
-<p class="kick">Audit · Engagement</p>
-<h2>Visitors arrive, but <i>leave too soon</i></h2>
-<div class="g" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch">
-<div class="box"><div class="ctl" id="et"><button class="on" data-k="b">Bounce rate</button><button data-k="d">Visit duration</button><button data-k="p">Pages per visit</button></div><div id="ebars" style="margin-top:12px"></div><p class="small" id="ecap"></p></div>
+<p class="kick">Audit · Traffic &amp; engagement</p>
+<h2 style="color:#fff">Strong traffic, but visitors <i>leave too soon</i></h2>
+<div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);align-items:stretch">
+<div class="box"><p class="kick">Visits, Aug–Oct</p><span class="num" style="color:#fff">7.425M</span><div class="fig" id="vfig"><svg role="img" aria-label="Monthly visits: August 1.925M, September 2.932M, October 2.567M"></svg></div></div>
+<div class="box"><p class="kick">Sephora vs industry average</p><div class="ctl" id="et"><button class="on" data-k="b">Bounce rate</button><button data-k="d">Visit duration</button><button data-k="p">Pages per visit</button></div><div id="ebars" style="margin-top:14px"></div><p class="small" id="ecap"></p></div>
 <div class="box r" style="justify-content:center;text-align:center;align-items:center">
-<svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label="86.2% of visits on mobile"><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="22"/><circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="22" stroke-dasharray="422.4 490" transform="rotate(-90 100 100)" class="dn"/><text x="100" y="112" text-anchor="middle" fill="#fff" font-family="Bodoni Moda" font-weight="700" font-size="40" class="cu">86.2%</text></svg>
-<h3>of visits are on mobile</h3><p class="small">The TINTIQ page and checkout must be built for the phone first.</p></div>
+<svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="86.2% of visits on mobile"><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="22"/><circle class="dn" cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="22" stroke-dasharray="422.4 490" transform="rotate(-90 100 100)"/><text class="cu" x="100" y="112" text-anchor="middle" fill="#fff" font-family="Bodoni Moda" font-weight="700" font-size="40">86.2%</text></svg>
+<h3>of visits are on mobile</h3><p class="small">The launch must be built for the phone first.</p></div>
 </div>
-<p class="cap">Source: Similarweb, Aug–Oct 2026 (A4–A7). Rivals shown where Similarweb gave their values.</p>
+<p class="cap">Source: Similarweb, Sephora.es, Aug–Oct 2026 (A1, A4–A7).</p>
 </div>
 </section>
 
-<!-- 6 SOURCES -->
-<section class="slide" data-s="Context" data-n="Where does traffic come from? Organic search leads with 2.68 million visits, then direct and paid search. Social is tiny, 3.18% of traffic, and three quarters of it comes from YouTube. 70% of search traffic is branded: people already know Sephora, but the launch must also win need-based, non-branded searches. Hover the bars for values.">
+<!-- 4 AUDIT: SOURCES -->
+<section class="slide" data-s="Context" data-n="Where does traffic come from? Organic search leads with 2.68 million visits, then direct and paid search. Social is tiny, 3.18% of traffic, and three quarters of it comes from YouTube. 70% of search traffic is branded: people already know Sephora, but the launch must also win need-based, non-branded searches.">
 <div class="in">
 <p class="kick">Audit · Traffic sources</p>
 <h2>Search leads. <i>Social barely converts.</i></h2>
 <div class="g g2">
 <div class="box"><h3>Visits by channel, Aug–Oct</h3><div id="chbars"></div></div>
 <div class="box"><h3>Social visits by platform</h3><div id="sobars"></div>
-<div class="g g2" style="margin-top:8px"><div class="box k"><span class="num" style="color:#FF5C95">3.18%</span><p class="small">of all traffic is social</p></div><div class="box r"><span class="num">70.09%</span><p class="small">of search traffic is branded</p></div></div></div>
+<div class="g g2" style="margin-top:8px"><div class="box k"><span class="num c">3.18%</span><p class="small">of all traffic is social</p></div><div class="box r"><span class="num">70.09%</span><p class="small">of search traffic is branded</p></div></div></div>
 </div>
 <p class="cap">Source: Similarweb (A10, A11, A15). Reddit and Instagram shares approximate.</p>
 </div>
 </section>
 
-<!-- 7 SWOT -->
-<section class="slide" data-s="Context" data-n="Bringing the audit together in a SWOT. Strengths: brand awareness, shown by 70% branded search, and leadership in organic search. Weaknesses: engagement below the industry and UX friction, with recognition and error recovery scoring only 2 out of 5. Opportunities: mobile, YouTube tutorials, rising non-branded beauty searches and AI search. Threats: Douglas on premium, Druni on price, and delivery complaints that damage trust. TINTIQ is designed to use the strengths and opportunities while fixing the weaknesses.">
-<div class="in">
-<p class="kick">Strategic diagnosis</p>
-<h2>SWOT: what the data <i>tells us to do</i></h2>
-<div class="g g2" style="gap:0;border:1px solid var(--ink)">
-<div class="box" style="border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)"><p class="kick">Strengths</p><p>• Brand pull: 70.09% of search is branded<br>• Organic search is the #1 channel (2.68M visits)<br>• Campaigns work: September peak<br>• 860+ European points of sale</p></div>
-<div class="box k" style="border:0;border-bottom:1px solid var(--ink)"><p class="kick" style="color:#FF5C95">Weaknesses</p><p>• Duration, depth and bounce below industry<br>• UX friction: recognition and error recovery 2/5<br>• Forced account creation at checkout<br>• Social drives only 3.18% of traffic</p></div>
-<div class="box r" style="border:0;border-right:1px solid var(--ink)"><p class="kick">Opportunities</p><p>• 86.2% mobile: build the launch for phones<br>• YouTube = 76.5% of social visits: tutorials<br>• Rising non-branded beauty searches<br>• 43,487 Gen AI visits: early GEO advantage</p></div>
-<div class="box" style="border:0"><p class="kick">Threats</p><p>• Douglas on premium, Druni on price<br>• Delivery complaints on Trustpilot hurt trust<br>• Coupon traffic can dilute premium image<br>• Shade-match fear blocks online makeup buys</p></div>
-</div>
-</div>
-</section>
-
-<!-- 8 INSIGHT -->
-<section class="slide dark on-photo" data-s="Plan" data-n="The consumer insight behind TINTIQ. Online, you cannot test a foundation on your skin, so shade choice is a perceived risk. Three well-known principles of consumer psychology explain the hesitation. Perceived risk: when the cost of a wrong choice feels high, people delay or abandon. Choice overload: too many shades lead to fewer decisions, as Iyengar and Lepper showed in their famous jam study. And social proof: we trust what we see working on people like us. TINTIQ answers all three: one adaptive range, fewer choices, and proof on real complexions.">
-<div class="photo"><img src="img/swatch.jpg" alt="Five forearms from very fair to deep skin tones"></div>
-<div class="shade" style="background:linear-gradient(0deg,rgba(14,10,11,.92) 0%,rgba(14,10,11,.7) 45%,rgba(14,10,11,.1) 80%)"></div>
-<div class="in" style="justify-content:flex-end;margin:auto 0 0">
-<p class="kick">Consumer insight</p>
-<h2 style="color:#fff;max-width:22ch">“Will it actually work <i>on my skin?</i>”</h2>
-<div class="g g3">
-<div class="box an" style="background:rgba(26,20,22,.85)"><p class="kick">Perceived risk</p><p class="small">Online, a wrong shade feels costly, so shoppers delay or abandon the purchase.</p></div>
-<div class="box an2" style="background:rgba(26,20,22,.85)"><p class="kick">Choice overload</p><p class="small">Too many shades reduce decisions (Iyengar &amp; Lepper, 2000). One adaptive range simplifies.</p></div>
-<div class="box an3" style="background:rgba(26,20,22,.85)"><p class="kick">Social proof</p><p class="small">We trust what works on people like us (Cialdini, 2009): show TINTIQ on real complexions.</p></div>
-</div>
-<p class="cap">Image AI-generated for the concept.</p>
-</div>
-</section>
-
-<!-- 9 PRODUCT -->
-<section class="slide dark" data-s="Plan" data-n="Here is TINTIQ, a Sephora Collection range of five pieces: foundation, concealer, lipstick, blush and eyeshadow, designed to adapt to different complexions. Click each product for its role. Placing it in Sephora Collection keeps the price accessible while the adaptive promise feels premium. It is a concept: the formula and the price still need testing and validation.">
-<div class="in">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><p class="kick">The product · Sephora Collection</p><h2 style="color:#fff">TINTIQ, <i>the adaptive makeup edit</i></h2></div><div class="ctl" id="pt"></div></div>
-<div class="g" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch">
-<div style="position:relative"><img class="pic an" src="img/range.jpg" alt="TINTIQ five-piece range: foundation, concealer, lipstick, blush and eyeshadow with shade swatches" style="aspect-ratio:16/9"></div>
-<div class="box" style="justify-content:center"><p class="kick" id="pk"></p><h3 style="font-family:'Bodoni Moda',serif;font-size:32px" id="pn"></h3><p class="small" id="pd"></p><hr style="border:0;border-top:1px solid #33282C;width:100%"><p class="small"><b style="color:#fff">Primary conversion:</b> a completed purchase of the set. Pre-launch: “Avísame” sign-ups.</p><p class="cap">Concept only: formulation, shade testing and price to be validated. Product image AI-generated.</p></div>
-</div></div>
-</section>
-
-<!-- 10 POSITIONING -->
-<section class="slide" data-s="Plan" data-n="Where does TINTIQ sit? On our perceptual map, price goes from accessible to premium, and the vertical axis from standard shade ranges to personal, adaptive results. Douglas is premium but standard; Druni is accessible and standard; Sephora sits in the middle. TINTIQ creates an empty space: personalised results at an accessible Sephora Collection price. Our STP: we segment by beauty involvement and shade difficulty, target the savvy, mobile-first Millennial and Gen Z shopper, and position TINTIQ as the inclusive range that adapts to you. Hover the dots.">
-<div class="in">
-<p class="kick">Positioning · STP</p>
-<h2>An empty space: <i>personal results, accessible price</i></h2>
-<div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch">
-<div class="box"><div class="fig" id="pm" style="min-height:380px"><svg role="img" aria-label="Perceptual map: price versus personalisation, with Douglas, Druni, Sephora and TINTIQ"></svg></div><p class="cap">Our qualitative assessment, not survey data.</p></div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="box"><p class="kick">Segment</p><p>Beauty shoppers by involvement and shade difficulty: mixed undertones, between shades, shared-use households.</p></div>
-<div class="box"><p class="kick">Target</p><p>Savvy, mobile-first Millennial and Gen Z women in Spain who research before buying.</p></div>
-<div class="box r"><p class="kick">Position</p><p><b>For shoppers tired of shade-matching, TINTIQ is the Sephora Collection range that adapts to you, so one set works for everyone.</b></p></div>
+<!-- 5 PRODUCT -->
+<section class="slide" data-s="Plan" data-n="Here is TINTIQ, a Sephora Collection kit. It brings five pieces together: foundation, concealer, lipstick, blush and eyeshadow. They all share one concept: each one adapts to the wearer's complexion, so one kit works for different skin tones. And they share one conversion: the purchase of the complete set. Here you see how the product page would look on the website and in the app. Before launch, the main button is Avísame for early access; after launch, it becomes add to basket. It is a concept: the formula and the price still need testing.">
+<div class="in"><div class="split" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+<div class="mock an" aria-label="Mock-up of the TINTIQ product page on the Sephora.es website and in the Sephora app">
+<div class="web">
+<div class="wbar"><i></i><i></i><i></i><span>sephora.es/tintiq-set</span></div>
+<div class="wnav"><b>Novedades</b><span>Maquillaje</span><span>Cuidado facial</span><span>Perfumes</span><span>Sephora Collection</span></div>
+<div class="wbody">
+<img src="img/range.jpg" alt="">
+<div class="winfo">
+<p class="wk">SEPHORA COLLECTION</p>
+<p class="wt">TINTIQ · Set de maquillaje adaptativo</p>
+<p class="ws">5 productos que se adaptan a tu tono de piel</p>
+<p class="wst">★★★★★ <span>Nuevo</span></p>
+<div class="wsw"><i style="background:#F3DACB"></i><i style="background:#E8C3A5"></i><i style="background:#C99572"></i><i style="background:#9A6447"></i><i style="background:#5E3A2C"></i></div>
+<p class="ws">Un solo set para todos los tonos</p>
+<div class="wbtn">Avísame</div><div class="wbtn o">Añadir a la cesta</div>
+<p class="wfine">Precio por confirmar</p>
 </div></div></div>
+<div class="app">
+<div class="isl"></div>
+<div class="abody"><img src="img/range.jpg" alt=""><p class="wk">SEPHORA COLLECTION</p><p class="at">TINTIQ Set adaptativo</p><div class="wsw"><i style="background:#F3DACB"></i><i style="background:#E8C3A5"></i><i style="background:#C99572"></i><i style="background:#9A6447"></i><i style="background:#5E3A2C"></i></div><div class="wbtn">Avísame</div></div>
+<div class="atab"><span class="on">Inicio</span><span>Tienda</span><span>Ofertas</span><span>Cuenta</span></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<p class="kick">The product · Sephora Collection</p>
+<h2>TINTIQ, <i>one kit that adapts to you</i></h2>
+<div class="box an"><p class="kick">What’s inside</p><p>Five pieces in one set: <b>foundation, concealer, lipstick, blush and eyeshadow.</b></p></div>
+<div class="box an2"><p class="kick">One concept</p><p>Every piece adapts to the wearer’s complexion, so one kit works across different skin tones.</p></div>
+<div class="box r an3"><p class="kick">One conversion</p><p><b>A completed purchase of the full set.</b> Before launch: “Avísame” early-access sign-ups.</p></div>
+<p class="cap">Concept only: formulation, shade testing and price to be validated. Page mock-ups and product image are illustrative.</p>
+</div>
+</div></div>
+<style>
+.mock{position:relative;padding:0 0 44px 96px}
+.web{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px rgba(14,10,11,.18);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:6px;background:#EEE9EB;padding:9px 12px}.wbar i{width:10px;height:10px;border-radius:50%;background:#D3C8CC}.wbar span{margin-left:12px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#5C5257;flex:1;max-width:280px}
+.wnav{display:flex;gap:18px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12px;color:#5C5257;flex-wrap:wrap}.wnav b{color:var(--ink)}
+.wbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:20px 18px 24px;align-items:center}
+.wbody img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.winfo{display:flex;flex-direction:column;gap:7px}
+.wk{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#5C5257}.wt{font-family:'Bodoni Moda',serif;font-size:21px;font-weight:700;line-height:1.1}.ws{font-size:12.5px;color:#5C5257}.wst{font-size:13px;color:var(--rose)}.wst span{font-size:11px;background:var(--blush);color:var(--ink);padding:2px 8px;margin-left:6px}
+.wsw{display:flex;gap:6px}.wsw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.wbtn{background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:13px;padding:10px}.wbtn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.wfine{font-size:11px;color:#8E7F86}
+.app{position:absolute;left:0;bottom:0;width:30%;max-width:190px;aspect-ratio:9/19;background:#fff;border:9px solid #111;border-radius:34px;box-shadow:0 30px 60px rgba(14,10,11,.3);overflow:hidden;display:flex;flex-direction:column}
+.isl{width:34%;height:16px;background:#111;border-radius:10px;margin:6px auto 4px}
+.abody{flex:1;display:flex;flex-direction:column;gap:6px;padding:4px 10px}.abody img{width:100%;aspect-ratio:1/1;object-fit:cover}.at{font-family:'Bodoni Moda',serif;font-weight:700;font-size:15px;line-height:1.1}
+.app .wsw i{width:14px;height:14px}.app .wbtn{font-size:11px;padding:7px}
+.atab{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:7px 4px 10px;font-size:9.5px;color:#8E7F86}.atab .on{color:var(--ink);font-weight:800}
+</style>
 </section>
 
-<!-- 11 FILM -->
-<section class="slide dark" data-s="Plan" data-n="The campaign film: 30 to 45 seconds, Barcelona, Friday night. Scene one: a sister arrives for the weekend, dinner is booked. Scene two: she forgot her makeup, shops are closed, and she says your foundation won't match me. Scene three, the twist: try TINTIQ. They share the same range, with separate clean applicators. Scene four: two complexions, two individual looks, and they head out together. Tagline: What's mine is yours. The story turns the product benefit into an emotion, sharing, which is easy to remember and to repurpose into short clips.">
+<!-- 6 FILM -->
+<section class="slide dark" data-s="Plan" data-n="The campaign film: 30 to 45 seconds, Barcelona, Friday night. Scene one: a friend arrives for the weekend, dinner is booked. Scene two: she forgot her makeup, shops are closed, and she says your foundation won't match me. Scene three, the twist: try TINTIQ. They share the same kit, with separate clean applicators. Scene four: two complexions, two individual looks, and they head out together. Tagline: What's mine is yours. The two friends have very different complexions, which shows the adaptive promise at a glance, and the story turns it into an emotion: sharing.">
 <div class="in">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><p class="kick">Campaign film · 30–45 s · Barcelona, Friday night</p><h2 style="color:#fff">“What’s mine <i>is yours.</i>”</h2></div><p class="small" style="max-width:36ch">CTA: Discover TINTIQ on Sephora.es · “Avísame” for early access</p></div>
 <div class="g g4" id="story"></div>
@@ -236,54 +202,69 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 </div>
 </section>
 
-<!-- 12 PERSONA -->
-<section class="slide" data-s="Plan" data-n="Meet Lucía Martínez, our persona and Sephora Spain's typical visitor: the savvy explorer. 29, Barcelona, marketing coordinator, shops on her phone. She follows trends and discovers products on social media, values quality at a fair price, and compares before buying. Too many choices and high prices frustrate her. Her question: will it actually work on my skin? So her discovery trigger is a creator tutorial showing TINTIQ on different complexions, and her decision trigger is clear shade proof, reviews, a visible price and a simple mobile checkout.">
-<div class="in"><div class="split" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);align-items:stretch">
-<div style="position:relative;min-height:470px"><img class="pic an" src="img/lucia.jpg" alt="Portrait of Lucía, 29, smiling on a Barcelona street holding her phone" style="position:absolute;inset:0;object-position:50% 25%"><div style="position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(0deg,rgba(14,10,11,.85),transparent);color:#fff"><h3 style="font-family:'Bodoni Moda',serif;font-size:30px">Lucía Martínez, 29</h3><p style="font-size:14px">Barcelona · Marketing coordinator · Mobile-first</p></div></div>
-<div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
-<p class="kick">Persona · The savvy explorer</p>
-<h2 style="font-size:clamp(30px,3.2vw,46px)">“Will it actually work <i>on my skin?</i>”</h2>
-<div class="g g2">
-<div class="box an"><p class="kick">Who she is</p><p class="small">Trend-aware, discovers on social media, values quality at a fair price, compares before buying.</p></div>
-<div class="box an"><p class="kick">Motivations</p><p class="small">Convenience, inclusivity, novelty, brand trust, authentic demos.</p></div>
-<div class="box an2"><p class="kick">Pain points</p><p class="small">Shade mismatch, too many choices, price hesitation, delivery costs.</p></div>
-<div class="box an2"><p class="kick">Discovery trigger</p><p class="small">A creator tutorial showing TINTIQ on different complexions.</p></div>
+<!-- 7 OBJECTIVES -->
+<section class="slide rosebg" data-s="Plan" data-n="What do we want the campaign to achieve? The overall objective is to drive purchases of the TINTIQ set through paid, owned, earned and shared media. The primary conversion is one thing: a completed purchase of the set. To get there, we track a micro-conversion funnel. People first interact on our channels, with views, clicks and Avísame sign-ups; then they visit the website or app, view the TINTIQ product page, add the set to the basket, start checkout, and finally place the order. Measuring every step shows exactly where we lose people.">
+<div class="in">
+<p class="kick">Objectives</p>
+<h2 style="color:#fff">One goal, <i>one conversion, every step measured</i></h2>
+<div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:stretch">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box k"><p class="kick">Overall objective</p><p style="font-size:19px"><b>Drive purchases of the TINTIQ set through paid, owned, earned and shared media.</b></p></div>
+<div class="box"><p class="kick">Primary conversion</p><p style="font-size:19px"><b>A completed purchase of the set.</b></p></div>
 </div>
-<div class="box k an3"><p class="kick" style="color:#FF5C95">Decision trigger</p><p>Clear shade proof, reviews, a visible price and a simple mobile checkout.</p></div>
-<p class="cap">Hypothetical persona; portrait AI-generated, not a real person.</p>
-</div></div></div>
+<div class="box" id="funnel"><p class="kick">Micro-conversion funnel</p></div>
+</div></div>
+<style>.fr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center}.fr b{font-family:'Bodoni Moda',serif;font-size:22px;color:var(--rose);text-align:center}.fr div{padding:12px 16px;font-weight:700;margin:0 auto}.fr span{display:block;font-weight:400;font-size:13px;opacity:.85}</style>
 </section>
 
-<!-- 13 JOURNEY -->
-<section class="slide" data-s="Plan" data-n="We map channels to each stage of Lucía's journey. Awareness: Instagram and TikTok bring almost no visits today, about 4% and 0% of social, but they create word of mouth at launch. Consideration: search, which leads traffic; YouTube, which brings 77% of social visits and suits tutorials; and referrals like Vogue.es for credibility. Conversion happens on the website and app. Loyalty: email, already 263 thousand visits, and user reviews. We deliberately do not prioritise Facebook and WhatsApp, the weakest social channels, or coupon sites, which could dilute the premium image. Click each stage.">
+<!-- 8 PERSONA -->
+<section class="slide" data-s="Plan" data-n="Meet Lucía Martínez, our persona and Sephora Spain's typical visitor: the savvy explorer. She is 29, lives in Barcelona, works as a marketing coordinator, has a university degree, a middle income, speaks Spanish, Catalan and English, and shops mostly on her phone. She follows trends and discovers products on social media, values quality at a fair price, and compares before buying. Too many choices and high prices frustrate her. Her question: will it actually work on my skin? Her discovery trigger is a creator tutorial showing TINTIQ on different complexions; her decision trigger is clear shade proof, reviews, a visible price and a simple mobile checkout.">
+<div class="in"><div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);align-items:stretch">
+<div style="position:relative;min-height:480px"><img class="pic an" src="img/lucia.jpg" alt="Portrait of Lucía, 29, smiling on a Barcelona street holding her phone" style="position:absolute;inset:0;object-position:50% 25%"><div style="position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(0deg,rgba(14,10,11,.85),transparent);color:#fff"><h3 style="font-family:'Bodoni Moda',serif;font-size:30px">Lucía Martínez</h3><p style="font-size:14px">“Will it actually work on my skin?”</p></div></div>
+<div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+<p class="kick">Persona · The savvy explorer</p>
+<h2 style="font-size:clamp(30px,3.2vw,46px)">Meet <i>Lucía</i></h2>
+<div class="demo an">
+<div><span>Age</span><b>29</b></div><div><span>Gender</span><b>Woman</b></div><div><span>City</span><b>Barcelona</b></div><div><span>Occupation</span><b>Marketing coordinator</b></div>
+<div><span>Education</span><b>University degree</b></div><div><span>Income</span><b>Middle</b></div><div><span>Languages</span><b>ES · CA · EN</b></div><div><span>Shops on</span><b>Mobile first</b></div>
+</div>
+<div class="g g2">
+<div class="box an2"><p class="kick">Who she is</p><p class="small">Trend-aware, discovers on social media, values quality at a fair price, compares before buying.</p></div>
+<div class="box an2"><p class="kick">Motivations</p><p class="small">Convenience, inclusivity, novelty, brand trust, authentic demos.</p></div>
+<div class="box an3"><p class="kick">Pain points</p><p class="small">Shade mismatch, too many choices, price hesitation, delivery costs.</p></div>
+<div class="box an3"><p class="kick">Discovery trigger</p><p class="small">A creator tutorial showing TINTIQ on different complexions.</p></div>
+</div>
+<div class="box k an3"><p class="kick">Decision trigger</p><p>Clear shade proof, reviews, a visible price and a simple mobile checkout.</p></div>
+<p class="cap">Hypothetical persona; portrait AI-generated, not a real person.</p>
+</div></div></div>
+<style>.demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}.demo div{padding:10px 12px 10px 0;display:flex;flex-direction:column;gap:2px}.demo div:nth-child(n+5){border-top:1px solid var(--line)}.demo span{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}.demo b{font-size:15.5px}@media(max-width:560px){.demo{grid-template-columns:1fr 1fr}}</style>
+</section>
+
+<!-- 9 JOURNEY -->
+<section class="slide" data-s="Plan" data-n="We map channels to each stage of Lucía's journey; press the arrow to move through it. Awareness: Instagram and TikTok bring almost no visits today, about 4% and 0% of social, but they create word of mouth at launch. Consideration: search, which leads traffic; YouTube, which brings 77% of social visits and suits tutorials; and referrals like Vogue.es for credibility. Conversion happens on the website and app. Loyalty: email, already 263 thousand visits, and user reviews. Last, what we deliberately leave out: Facebook and WhatsApp, the weakest social channels, and coupon sites, which could dilute the premium image.">
 <div class="in">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><p class="kick">Channels across the customer journey</p><h2>The right channel <i>at every stage</i></h2></div><div class="ctl" id="jt"></div></div>
 <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:stretch">
-<div style="position:relative;min-height:330px"><img class="pic" src="img/creator.jpg" alt="Beauty creator filming a makeup tutorial with a ring light and phone" style="position:absolute;inset:0"></div>
-<div style="display:flex;flex-direction:column;gap:14px"><div class="box" id="jcard" style="flex:1"></div>
-<div class="box k"><p class="kick" style="color:#FF5C95">Deliberately not prioritised</p><p class="small"><b style="color:#fff">Facebook &amp; WhatsApp:</b> weakest social channels (3.43% and 0.66%), less relevant to Lucía. <b style="color:#fff">Coupon sites:</b> discount-led traffic may dilute premium positioning.</p></div></div>
+<div style="position:relative;min-height:340px"><img class="pic" src="img/creator.jpg" alt="Beauty creator filming a makeup tutorial with a ring light and phone" style="position:absolute;inset:0"></div>
+<div class="box" id="jcard"></div>
 </div>
 <p class="cap">Image AI-generated.</p>
 </div>
 </section>
 
-<!-- 14 FUNNEL -->
-<section class="slide rosebg" data-s="Measure" data-n="Our objective is to drive purchases through paid, owned, earned and shared media. The primary conversion is a completed purchase of the set. The funnel goes from channel micro-conversions to visits, product page views, add to basket, checkout start and order. Move the sliders: a small gain at one step changes the number of orders a lot. That is why we measure every step, not just sales. The starting rates are illustrative assumptions, not Sephora data.">
+<!-- 10 HEURISTICS -->
+<section class="slide" data-s="Plan" data-n="Before we send people to the TINTIQ page, we fix the friction our audit found. We turn the weakest heuristics into launch fixes, each with a metric. Consistency: the Solo en Sephora filter shows other products and basket messages conflict, so we QA them and track error views. Recognition, 2 out of 5: the language selector is hidden, so we make it visible and track bounce by language. Flexibility: account creation is forced, so we add guest checkout. Minimalism: too many banners at checkout. Error recovery, 2 out of 5: Trustpilot delivery complaints, so live delivery status, measured by support contacts.">
 <div class="in">
-<p class="kick">Objective &amp; funnel</p>
-<h2 style="color:#fff">Every step <i>to a completed order</i></h2>
-<div class="g" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch">
-<div class="box" id="funnel" style="color:var(--ink)"></div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="box k"><p class="kick" style="color:#FF5C95">Simulated result</p><span class="num" id="ford" style="color:#fff">0</span><p class="small">orders of the TINTIQ set from 100,000 visits</p></div>
-<div class="box" id="fsl" style="color:var(--ink)"></div>
-</div></div>
-<p class="cap" style="color:#FFE1EA">Illustrative simulator: starting rates are assumptions, not Similarweb data.</p>
+<p class="kick">UX · Nielsen’s heuristics applied</p>
+<h2>Fix the friction <i>before we launch</i></h2>
+<div style="overflow-x:auto"><table id="ht" style="border-collapse:collapse;width:100%;font-size:15.5px;background:#fff"></table></div>
+<p class="cap">Scores from our heuristic evaluation of Sephora.es (B1–B9); Nielsen (2024).</p>
 </div>
+<style>#ht th{background:var(--ink);color:#fff;text-align:left;padding:12px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}#ht td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}.sc{display:flex;gap:4px}.sc i{width:14px;height:14px;border:1.5px solid var(--rose)}.sc i.f{background:var(--rose)}</style>
 </section>
 
-<!-- 15 LEADS -->
-<section class="slide" data-s="Measure" data-n="Each channel has its own lead metrics, and every link carries UTM tags so we know exactly which source drove a visit. Instagram: impressions, reach, saves and shares. TikTok: views and profile-to-link clicks. Search: branded versus non-branded clicks and rankings. YouTube: views, watch time and clicks to the product page. Referrals: visits and referring domains. Email: Avísame sign-ups, open and click rate.">
+<!-- 11 LEADS -->
+<section class="slide" data-s="Measure" data-n="Now the measurement. Each channel has its own lead metrics, and every link carries UTM tags so we know exactly which source drove a visit. Instagram: impressions, reach, saves and shares. TikTok: views and profile-to-link clicks. Search: branded versus non-branded clicks and rankings. YouTube: views, watch time and clicks to the product page. Referrals: visits and referring domains. Email: Avísame sign-ups, open and click rate.">
 <div class="in">
 <p class="kick">Measurement · Traffic sources (leads)</p>
 <h2>Every channel <i>proves its value</i></h2>
@@ -291,22 +272,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 </div>
 </section>
 
-<!-- 16 WEBSITE -->
-<section class="slide dark" data-s="Measure" data-n="On the website, KPIs answer four business questions. Reach and engagement: are people finding the launch and interested? Media efficiency: is paid media worth the money? Purchase funnel: where do we lose the sale? Trust and positioning: do people believe in the product? The audit gives us a baseline to beat, shown on the right: 2:21 per visit, 4.17 pages, 48.5% bounce and a 20.68% traffic share against rivals. Click each tab.">
+<!-- 12 WEBSITE -->
+<section class="slide dark" data-s="Measure" data-n="On the website, KPIs answer four business questions; press the arrow to go through them. Reach and engagement: are people finding the launch and interested? Media efficiency: is paid media worth the money? Purchase funnel: where do we lose the sale? Trust and positioning: do people believe in the product?">
 <div class="in">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><p class="kick">Measurement · Website performance &amp; conversion</p><h2 style="color:#fff">Four questions, <i>one dashboard</i></h2></div><div class="ctl" id="wt"></div></div>
-<div class="g" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start">
-<div class="box" id="wcard"></div>
-<div class="g g2"><p class="kick" style="grid-column:1/-1">Baselines to beat</p>
-<div class="box"><span class="num" style="font-size:36px">2:21</span><p class="small">visit duration</p></div>
-<div class="box"><span class="num" style="font-size:36px">4.17</span><p class="small">pages per visit</p></div>
-<div class="box"><span class="num" style="font-size:36px">48.5%</span><p class="small">bounce rate</p></div>
-<div class="box r"><span class="num" style="font-size:36px">20.68%</span><p class="small">traffic share vs rivals</p></div>
-</div></div></div>
+<div class="box" id="wcard" style="min-height:320px"></div>
+</div>
 </section>
 
-<!-- 17 APP -->
-<section class="slide" data-s="Measure" data-n="App data was not part of the audit, but with 86.2% of visits on mobile, the Sephora app matters for this launch. We would track four metrics from the TINTIQ product page to the bag: product detail page views, wishlist saves, add-to-bag rate and conversion rate, both rates calculated from the people who viewed the TINTIQ page.">
+<!-- 13 APP -->
+<section class="slide" data-s="Measure" data-n="App data was not part of the audit, but with most visits on mobile, the Sephora app matters for this launch. We would track four metrics from the TINTIQ product page to the bag: product detail page views, wishlist saves, add-to-bag rate and conversion rate, both rates calculated from the people who viewed the TINTIQ page.">
 <div class="in"><div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)">
 <div style="display:flex;justify-content:center;align-items:center"><img class="pic an" src="img/phone.jpg" alt="Hand holding a phone showing the Sephora app at a Barcelona café" style="aspect-ratio:715/893;max-height:74vh;width:auto;max-width:100%;object-fit:contain"></div>
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -322,18 +297,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 </div></div></div>
 </section>
 
-<!-- 18 HEURISTICS -->
-<section class="slide" data-s="Measure" data-n="We turn the weakest heuristics of our audit into launch fixes, each with a metric. Consistency: the Solo en Sephora filter shows other products and basket messages conflict, so we QA them and track error views. Recognition, 2 out of 5: the language selector is hidden, so we make it visible and track bounce by language. Flexibility: account creation is forced, so we add guest checkout. Minimalism: too many banners at checkout. Error recovery, 2 out of 5: Trustpilot delivery complaints, so live delivery status, measured by support contacts.">
-<div class="in">
-<p class="kick">UX · Nielsen’s heuristics applied</p>
-<h2>Fix the friction <i>before we launch</i></h2>
-<div style="overflow-x:auto"><table id="ht" style="border-collapse:collapse;width:100%;font-size:15.5px;background:#fff"></table></div>
-<p class="cap">Scores from our heuristic evaluation of Sephora.es (B1–B9); Nielsen (2024).</p>
-</div>
-<style>#ht th{background:var(--ink);color:#fff;text-align:left;padding:12px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}#ht td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}.sc{display:flex;gap:4px}.sc i{width:14px;height:14px;border:1.5px solid var(--rose)}.sc i.f{background:var(--rose)}</style>
-</section>
-
-<!-- 19 SEGMENTS -->
+<!-- 14 SEGMENTS -->
 <section class="slide dark" data-s="Measure" data-n="Segments connect traffic, performance and conversion. Instead of one launch average, we see which audience, source and device drive sales, and move budget, creative and UX fixes accordingly. Behavioural segments decide retargeting, acquisition segments decide budget, device segments decide UX fixes, and context such as language and city refines content. We start with descriptive analysis, what happened and for whom: fast, low-cost, and the baseline to measure uplift, through weekly dashboards.">
 <div class="in">
 <p class="kick">Analytics · Segmentation</p>
@@ -348,40 +312,25 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 </div>
 </section>
 
-<!-- 20 TEST & AI -->
-<section class="slide" data-s="Measure" data-n="Each A/B test changes one variable, starts from a written hypothesis and a sample size fixed in advance, and the winner is judged on the primary conversion, purchases. We plan four tests; click each to see its hypothesis. AI supports the team at three levels: descriptive dashboards and weekly summaries, predictive forecasts of demand and abandonment with anomaly alerts, and prescriptive budget suggestions. Humans approve every decision.">
+<!-- 15 TEST, SEARCH, AUTOMATE -->
+<section class="slide" data-s="Measure" data-n="Three ways we keep improving after launch: test, search, automate. Test: each A/B test changes one variable, uses a sample size fixed in advance, and is judged on purchases. We plan four: guest versus account-first checkout, fewer versus more checkout banners, minis imagery versus bottle imagery, and language selector placement. Search: SEO and GEO, meaning visibility in AI answers. We track Gen AI visits and non-branded keyword growth, and target rising terms with FAQ content, in branded, product-led and problem-led keyword groups, in Castellano, Catalan and other languages. Automate: AI supports the team at three levels, descriptive dashboards and weekly summaries, predictive forecasts of demand and abandonment with anomaly alerts, and prescriptive budget suggestions. Humans approve every decision.">
 <div class="in">
-<p class="kick">Optimisation · A/B testing &amp; AI</p>
-<h2>Test one thing at a time, <i>let AI assist</i></h2>
-<div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start">
-<div class="box"><h3>Planned A/B tests</h3><p class="small">One variable · written hypothesis · pre-set sample size · judged on purchases</p><div id="ab" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div></div>
-<div style="display:flex;flex-direction:column;gap:0;border-left:3px solid var(--rose)">
-<div class="box" style="border:0"><p class="kick">1 · Descriptive</p><p>Automated dashboards and weekly summaries</p></div>
-<div class="box" style="border:0"><p class="kick">2 · Predictive</p><p>Forecast demand and abandonment risk; flag anomalies</p></div>
-<div class="box k" style="border:0"><p class="kick" style="color:#FF5C95">3 · Prescriptive</p><p>Suggest budget shifts between channels. <b>Humans approve every decision.</b></p></div>
-</div></div></div>
-<style>.abt{border:1px solid var(--line);padding:14px 16px;cursor:pointer;background:var(--paper);text-align:left;color:var(--ink);font:15.5px Archivo}.abt b{display:block}.abt span{display:none;color:var(--grey);font-size:14.5px;margin-top:6px}.abt.open{border-color:var(--rose);border-left:4px solid var(--rose)}.abt.open span{display:block}</style>
-</section>
-
-<!-- 21 SEO -->
-<section class="slide" data-s="Measure" data-n="For SEO, and GEO, meaning visibility in AI answers, we track Gen AI visits and non-branded keyword growth, and target rising terms with FAQ content. The tabs show example terms in three groups, branded, product-led and problem-led, written in Castellano, Catalan and other languages. On the right, non-branded searches for newer beauty brands are rising fast, Rhode plus 881%, which shows appetite for new launches.">
-<div class="in">
-<p class="kick">Search · SEO &amp; GEO</p>
-<h2>Be found by <i>need, not only by name</i></h2>
-<div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch">
-<div class="box"><div class="ctl" id="kt"></div><div id="kw" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0"></div><p class="small" style="margin-top:auto">Written in Castellano, Catalan and other languages. Rising terms get dedicated FAQ content to push rankings and AI-answer visibility.</p></div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="box"><h3>Rising non-branded terms (% YoY)</h3><div id="rb"></div></div>
-<div class="box k"><span class="num" style="color:#FF5C95">43,487</span><p class="small">Gen AI visits today: the GEO baseline</p></div>
+<p class="kick">Optimisation</p>
+<h2>Test, Search, <i>Automate</i></h2>
+<div class="g g3 tsa" style="align-items:stretch">
+<div class="box"><p class="kick">01 · Test</p><h3>A/B testing</h3><p class="small">One variable · pre-set sample size · judged on purchases</p>
+<ul><li>Guest vs account-first checkout</li><li>Fewer vs more checkout banners</li><li>Minis imagery vs bottle imagery</li><li>Language selector placement</li></ul></div>
+<div class="box k"><p class="kick">02 · Search</p><h3>SEO &amp; GEO</h3><p class="small">Track Gen AI visits and non-branded keyword growth; target rising terms with FAQ content.</p>
+<ul><li><b>Branded:</b> Sephora adaptive makeup set</li><li><b>Product-led:</b> makeup set that adapts to your skin tone</li><li><b>Problem-led:</b> how to find my foundation shade</li><li>In Castellano, Catalan and other languages</li></ul></div>
+<div class="box"><p class="kick">03 · Automate</p><h3>AI &amp; ML</h3><p class="small">Three levels of support</p>
+<ul><li><b>Descriptive:</b> automated dashboards and weekly summaries</li><li><b>Predictive:</b> forecast demand and abandonment risk; flag anomalies</li><li><b>Prescriptive:</b> suggest budget shifts between channels</li><li><b>Humans approve every decision</b></li></ul></div>
 </div></div>
-<p class="cap">Source: Similarweb (A12).</p>
-</div>
-<style>.kw{border:1.5px solid var(--ink);padding:10px 16px;font-weight:700;font-size:15px}</style>
+<style>.tsa ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}.tsa li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}.tsa .box.k li{border-color:#33282C}.tsa h3{font-family:'Bodoni Moda',serif;font-size:28px}</style>
 </section>
 
-<!-- 22 DECISIONS -->
-<section class="slide dark on-photo" data-s="Measure" data-n="Measurement only matters if it changes decisions. Every week, marketing and UX review the signals. High reach but low click-through: test the opening scene and the call to action. High clicks but low engagement: check mobile speed and ad-to-page consistency. Many baskets but few purchases: investigate checkout friction and delivery costs. High cost per acquisition and low return on ad spend: review channel costs and reallocate budget. To conclude: TINTIQ is more than a product launch. It is a measurable system that turns Sephora's audience into buyers, and the sisters' story into a reason to come back. Thank you.">
-<div class="photo"><img src="img/reveal.jpg" alt="Two sisters walking arm in arm at night in Barcelona, each with her own makeup look"></div>
+<!-- 16 DECISIONS -->
+<section class="slide dark on-photo" data-s="Measure" data-n="Measurement only matters if it changes decisions. Every week, marketing and UX review the signals; press the arrow for each one. High reach but low click-through: test the opening scene and the call to action. High clicks but low engagement: check mobile speed and ad-to-page consistency. Many baskets but few purchases: investigate checkout friction and delivery costs. High cost per acquisition and low return on ad spend: review channel costs and reallocate budget. To conclude: TINTIQ is more than a product launch. It is a measurable system that turns Sephora's audience into buyers, and the friends' story into a reason to come back. Thank you.">
+<div class="photo"><img src="img/reveal.jpg" alt="Two friends walking arm in arm at night in Barcelona, each with her own makeup look"></div>
 <div class="shade" style="background:linear-gradient(90deg,rgba(14,10,11,.94) 0%,rgba(14,10,11,.8) 50%,rgba(14,10,11,.25) 100%)"></div>
 <div class="in">
 <p class="kick">From data to decisions · Weekly review, marketing &amp; UX</p>
@@ -395,28 +344,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 <style>.dbtn{border:1px solid #4A3E43;background:rgba(26,20,22,.85);color:#fff;padding:15px 16px;text-align:left;font:700 16px Archivo;cursor:pointer}.dbtn.on{background:#fff;color:var(--ink)}</style>
 </section>
 
-<!-- 23 REFS -->
+<!-- 17 REFS -->
 <section class="slide" data-s="Sources" data-n="Our sources and AI disclaimer. Thank you, we are happy to take your questions.">
 <div class="in">
 <p class="kick">Sources</p>
 <h2>References &amp; <i>AI disclaimer</i></h2>
 <div class="box" style="gap:10px;font-size:14.5px">
-<p>Cialdini, R.B. (2009) <i>Influence: Science and Practice</i>. 5th edn. Boston: Pearson.</p>
-<p>Iyengar, S.S. and Lepper, M.R. (2000) ‘When choice is demotivating: can one desire too much of a good thing?’, <i>Journal of Personality and Social Psychology</i>, 79(6), pp. 995–1006.</p>
 <p>Nielsen, J. (2024) <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. Available at: https://www.nngroup.com/articles/ten-usability-heuristics/ (Accessed: 8 November 2026).</p>
 <p>Sephora (2026) <i>Sephora España</i>. Available at: https://www.sephora.es/ (Accessed: 8 November 2026).</p>
 <p>Similarweb (2026) <i>Sephora.es website traffic, ranking and audience analytics</i>. Available at: https://www.similarweb.com/website/sephora.es/ (Accessed: 8 November 2026).</p>
 <p>Statista (2026) <i>Sales value of Sephora Cosmetics Spain SL from 2014 to 2024</i>. Available at: https://www.statista.com/statistics/1201555/sephora-cosmetics-sales-values/ (Accessed: 8 November 2026).</p>
 <p class="small">Appendix references (A1–A15, B1–B9) refer to the audit appendix.</p>
 </div>
-<div class="box k"><p class="kick" style="color:#FF5C95">AI disclaimer</p><p class="small">AI tools were used for drafting, layout and to generate all photographs of people and products. TINTIQ, its campaign and persona are hypothetical; people shown are not real. Technical performance and launch metrics require validation. Historical audit data remains attributed to the original sources.</p></div>
+<div class="box k"><p class="kick">AI disclaimer</p><p class="small">AI tools were used for drafting, layout and to generate the photographs of people and products. TINTIQ, its campaign and persona are hypothetical; people shown are not real. Technical performance and launch metrics require validation. Historical audit data remains attributed to the original sources.</p></div>
 </div>
 </section>
 
 </main>
 <div class="notes" id="notes" aria-live="polite"><b>Speaker notes</b><p id="ntxt"></p></div>
 <footer class="nav">
-<button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button>
+<button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
 <span class="cnt" id="cnt"></span><div class="prog"><i id="pb"></i></div><div class="steps" id="steps" aria-hidden="true"></div><span class="hint navx" id="hint">→ next</span>
 <button id="nt" aria-pressed="false">Notes (N)</button>
 </footer>
@@ -427,9 +374,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-o
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const deck=$('#deck'),slides=$$('.slide'),tip=$('#tip');
 function tipOn(el,t){el.addEventListener('mousemove',e=>{tip.textContent=t;tip.style.left=Math.min(e.clientX+14,innerWidth-220)+'px';tip.style.top=e.clientY-38+'px';tip.style.opacity=1});el.addEventListener('mouseleave',()=>tip.style.opacity=0)}
-function bars(el,rows,max){el.innerHTML=rows.map(r=>`<div class="bar ${r[2]?'d':''}"><span>${r[0]}</span><div class="t"><div class="f" data-w="${(Math.max(r[1],0)/max*100).toFixed(1)}"></div></div><b>${r[3]}</b></div>`).join('');el.querySelectorAll('.bar').forEach((b,i)=>tipOn(b,rows[i][0]+': '+rows[i][3]));grow(el)}
-function grow(el){el.querySelectorAll('.f').forEach(f=>{f.style.width='0';setTimeout(()=>f.style.width=f.dataset.w+'%',80)});el.querySelectorAll('.bar b').forEach(b=>countUp(b,1,900))}
-
 /* count-up: rolls every number in an element from 0 to its value, keeping format */
 function countUp(el,fresh,dur){dur=dur||1300;if(fresh||!el.dataset.t)el.dataset.t=el.textContent;const t=el.dataset.t;const re=/(\d+):(\d\d)|\d[\d,]*(?:\.\d+)?/g;
  const ms=[...t.matchAll(re)];if(!ms.length)return;cancelAnimationFrame(el._raf);const t0=performance.now();
@@ -438,91 +382,54 @@ function countUp(el,fresh,dur){dur=dur||1300;if(fresh||!el.dataset.t)el.dataset.
   return comma?Math.round(v).toLocaleString('en'):v.toFixed(dec)};
  const step=now=>{const q=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-q,4);let out='',last=0;ms.forEach(m=>{out+=t.slice(last,m.index)+fmt(m,e);last=m.index+m[0].length});el.textContent=out+t.slice(last);if(q<1)el._raf=requestAnimationFrame(step)};
  el._raf=requestAnimationFrame(step)}
-/* visits */
-const V={v:[['August',1.925],['September',2.932],['October',2.567]],u:[['August',1.047],['September',1.537],['October',1.393]]};let vk='v';const vs=$('#vfig svg');
-function drawV(){const W=vs.clientWidth,H=vs.clientHeight;if(!W)return;const d=V[vk],p=44,mx=3.2,bw=(W-p-10)/3;
-vs.innerHTML=[0,1,2,3].map(t=>{const y=H-30-(H-64)*t/mx;return `<line x1="${p}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#E4DCDF"/><text x="${p-10}" y="${y+4}" text-anchor="end" font-size="12" fill="#5C5257">${t}M</text>`}).join('')+d.map((r,i)=>{const h=(H-64)*r[1]/mx,x=p+bw*i+bw*.18;return `<rect class="vb" style="animation-delay:${i*.12}s" data-tip="${r[0]}: ${r[1]}M ${vk=='v'?'visits':'unique visitors'}" x="${x}" y="${H-30-h}" width="${bw*.64}" height="${h}" fill="${i==1?'#E0115F':'#0E0A0B'}"></rect><text class="vn" x="${x+bw*.32}" y="${H-40-h}" text-anchor="middle" font-family="Bodoni Moda" font-weight="700" font-size="22" fill="#0E0A0B">${r[1]}M</text><text x="${x+bw*.32}" y="${H-8}" text-anchor="middle" font-size="13" fill="#5C5257">${W<480?r[0].slice(0,3):r[0]}</text>`}).join('');vs.querySelectorAll('.vb').forEach(r=>tipOn(r,r.dataset.tip));if(!vs.rz)vs.querySelectorAll('.vn').forEach(t=>countUp(t,1,900))}
-const vro=new ResizeObserver(()=>{vs.rz=1;drawV();vs.rz=0});vro.observe(vs);
-$$('#vt button').forEach(b=>b.onclick=()=>{vk=b.dataset.k;$$('#vt button').forEach(x=>x.classList.toggle('on',x==b));drawV()});
-/* engagement */
-const E={b:[[['Sephora',48.5,0,'48.5%'],['Douglas',55,1,'55%'],['Druni',44,1,'44%'],['Industry',43.39,1,'43.39%']],60,'Lower is better. Sephora sits between Druni and Douglas, about 5 points above the industry.'],d:[[['Sephora',141,0,'2:21'],['Industry',214,1,'3:34']],230,'Visits are 1 min 13 s shorter than the beauty industry average.'],p:[[['Sephora',4.17,0,'4.17'],['Industry',4.96,1,'4.96']],5.5,'Fewer pages explored: a sign of navigation friction or weak trust signals.']};
+function bars(el,rows,max){el.innerHTML=rows.map(r=>`<div class="bar ${r[2]?'d':''}"><span>${r[0]}</span><div class="t"><div class="f" data-w="${(Math.max(r[1],0)/max*100).toFixed(1)}"></div></div><b>${r[3]}</b></div>`).join('');el.querySelectorAll('.bar').forEach((b,i)=>tipOn(b,rows[i][0]+': '+rows[i][3]));grow(el)}
+function grow(el){el.querySelectorAll('.f').forEach(f=>{f.style.width='0';setTimeout(()=>f.style.width=f.dataset.w+'%',80)});el.querySelectorAll('.bar b').forEach(b=>countUp(b,1,900))}
+/* monthly visits */
+const V=[['Aug',1.925],['Sep',2.932],['Oct',2.567]];const vs=$('#vfig svg');
+function drawV(anim){const W=vs.clientWidth,H=vs.clientHeight;if(!W)return;const bw=W/3;
+ vs.innerHTML=V.map((r,i)=>{const h=(H-50)*r[1]/3.1,x=bw*i+bw*.18;return `<rect class="vb" style="animation-delay:${i*.12}s" x="${x}" y="${H-24-h}" width="${bw*.64}" height="${h}" fill="${i==1?'#FF5C95':'#7A6A71'}"></rect><text class="vn" x="${x+bw*.32}" y="${H-32-h}" text-anchor="middle" font-weight="700" font-size="14" fill="#fff">${r[1]}M</text><text x="${x+bw*.32}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="#CFC4C8">${r[0]}</text>`}).join('');
+ vs.querySelectorAll('.vb').forEach((r,i)=>tipOn(r,V[i][0]+': '+V[i][1]+'M visits'));if(anim)vs.querySelectorAll('.vn').forEach(t=>countUp(t,1,900))}
+const vro=new ResizeObserver(()=>drawV(0));vro.observe(vs);
+/* engagement: Sephora vs industry only */
+const E={b:[[['Sephora',48.5,0,'48.5%'],['Industry avg.',43.39,1,'43.39%']],60,'Lower is better: Sephora’s bounce is about 5 points above the industry.'],d:[[['Sephora',141,0,'2:21'],['Industry avg.',214,1,'3:34']],230,'Visits are 1 min 13 s shorter than the beauty industry average.'],p:[[['Sephora',4.17,0,'4.17'],['Industry avg.',4.96,1,'4.96']],5.5,'Fewer pages explored: a sign of navigation friction or weak trust signals.']};
 function drawE(k){bars($('#ebars'),E[k][0],E[k][1]);$('#ecap').textContent=E[k][2]}
 $$('#et button').forEach(b=>b.onclick=()=>{$$('#et button').forEach(x=>x.classList.toggle('on',x==b));drawE(b.dataset.k)});drawE('b');
 bars($('#chbars'),[['Organic search',2.68,0,'2.68M'],['Direct',1.67,0,'1.67M'],['Paid search',1.33,0,'1.33M'],['Display',1.06,1,'1.06M'],['Email',.26,1,'0.26M'],['Referrals',.21,1,'0.21M'],['Gen AI',.043,1,'43.5K']],2.8);
 bars($('#sobars'),[['YouTube',76.5,0,'76.5%'],['Reddit',8,1,'~8%'],['Pinterest',7.06,1,'7.06%'],['Instagram',4,1,'~4%'],['Facebook',3.43,1,'3.43%'],['WhatsApp',.66,1,'0.66%']],80);
-/* product */
-const P=[['Foundation','The hero','Buildable coverage designed to settle into each skin tone: the core of the shade-match promise.'],['Concealer','Precision','Brightens and blurs, blending into every undertone.'],['Lipstick','Signature','A shade that reacts to lip tone for a personal colour.'],['Blush','Glow','A flush that adapts from fair to deep complexions.'],['Eyeshadow','Finish','Four tones that flatter every skin and eye colour.']];
-$('#pt').innerHTML=P.map(p=>`<button>${p[0]}</button>`).join('');
-function showP(i){$('#pk').textContent=P[i][1];$('#pn').textContent='TINTIQ '+P[i][0];$('#pd').textContent=P[i][2];$$('#pt button').forEach((b,j)=>b.classList.toggle('on',j==i))}
-$$('#pt button').forEach((b,i)=>b.onclick=()=>showP(i));showP(0);
-/* positioning map */
-const PM=[['Douglas.es',.82,.3,'Premium, perfume-led, standard shade ranges'],['Druni.es',.18,.22,'Mass market, value pricing, standard ranges'],['Sephora.es',.55,.45,'Prestige-accessible, wide brand choice'],['TINTIQ',.42,.86,'Accessible Sephora Collection price, adaptive personal results']];const ps=$('#pm svg');
-function drawPM(){const W=ps.clientWidth,H=ps.clientHeight;if(!W)return;const p=34;
-ps.innerHTML=`<rect x="${W/2}" y="${p}" width="${W/2-p}" height="${(H-2*p)/2}" fill="#F8D6E1" opacity=".0"/><rect x="${p}" y="${p}" width="${W-2*p}" height="${(H-2*p)/2}" fill="#F8D6E1" opacity=".45"/><line x1="${p}" x2="${W-p}" y1="${H/2}" y2="${H/2}" stroke="#0E0A0B"/><line x1="${W/2}" x2="${W/2}" y1="${p}" y2="${H-p}" stroke="#0E0A0B"/><g font-size="12" font-weight="700" fill="#5C5257" letter-spacing="1"><text x="${p}" y="${H/2-8}">ACCESSIBLE</text><text x="${W-p}" y="${H/2-8}" text-anchor="end">PREMIUM</text><text x="${W/2+8}" y="${p+12}">ADAPTIVE / PERSONAL</text><text x="${W/2+8}" y="${H-p-4}">STANDARD SHADES</text></g>`+PM.map((d,i)=>{const x=p+d[1]*(W-2*p),y=H-p-d[2]*(H-2*p),t=i==3;return `<g class="pd" data-i="${i}" style="--d:${i*.18+.2}s"><circle style="animation-delay:var(--d)" cx="${x}" cy="${y}" r="${t?20:13}" fill="${t?'#E0115F':'#0E0A0B'}"/><text x="${x}" y="${y-(t?28:20)}" text-anchor="middle" font-family="${t?'Bodoni Moda':'Archivo'}" font-weight="800" font-size="${t?20:14}" fill="${t?'#E0115F':'#0E0A0B'}" style="animation-delay:var(--d)">${d[0]}</text></g>`}).join('');ps.querySelectorAll('.pd').forEach(g=>tipOn(g,PM[g.dataset.i][0]+': '+PM[g.dataset.i][3]))}
-const pro=new ResizeObserver(()=>drawPM());pro.observe(ps);
 /* storyboard */
-const S=[['arrival','Arrival','A sister arrives for a weekend visit. Dinner plans are already made.'],['problem','The problem','She forgot her makeup. Shops are closed. “Your foundation won’t match me!”'],['twist','The twist','Her sister smiles: “Try TINTIQ.” Same range, separate clean applicators.'],['reveal','The reveal','Two complexions, two individual looks. They head out together.']];
-$('#story').innerHTML=S.map((s,i)=>`<figure class="an${i>1?'3':i?'2':''}" style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="img/${s[0]}.jpg" alt="Storyboard scene ${i+1}: ${s[1]}" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%"><p class="kick">Scene ${i+1}</p><h3 style="color:#fff">${s[1]}</h3><p class="small">${s[2]}</p></figure>`).join('');
-/* journey */
-const J=[['Awareness','Instagram & TikTok','They bring few visits today (about 4% and 0% of social visits), but they create awareness, interest and electronic word-of-mouth at launch.','Reach, views, saves, shares'],['Consideration','Search · YouTube · Referrals','Organic search leads visits and paid search is the largest paid source. YouTube already brings 77% of social visits and suits tutorials. Vogue.es features add social proof and credibility.','Branded vs non-branded clicks, watch time, referral visits'],['Conversion','Website & App','Where browsing and purchasing happen, mostly on mobile.','Add to basket, checkout, orders'],['Loyalty','Email & UGC','Email is owned and low-cost, with 263K visits to retarget. Reviews and user content reassure the next buyer.','Repeat purchase, reviews, email clicks']];
-$('#jt').innerHTML=J.map((j,i)=>`<button>${i+1} ${j[0]}</button>`).join('');
-function showJ(i){const j=J[i];$('#jcard').innerHTML=`<p class="kick">Stage ${i+1} of 4 · ${j[0]}</p><h3 style="font-family:'Bodoni Moda',serif;font-size:32px">${j[1].replace('&','&amp;')}</h3><p>${j[2]}</p><p class="small" style="margin-top:auto"><b>Watch:</b> ${j[3]}</p><div style="display:flex;gap:4px">${J.map((_,k)=>`<i style="flex:1;height:5px;background:${k<=i?'#E0115F':'#E4DCDF'}"></i>`).join('')}</div>`;$$('#jt button').forEach((b,k)=>b.classList.toggle('on',k==i))}
+const S=[['arrival','Arrival','A friend arrives for a weekend visit. Dinner plans are already made.'],['problem','The problem','She forgot her makeup. Shops are closed. “Your foundation won’t match me!”'],['twist','The twist','Her friend smiles: “Try TINTIQ.” Same kit, separate clean applicators.'],['reveal','The reveal','Two complexions, two individual looks. They head out together.']];
+$('#story').innerHTML=S.map((s,i)=>`<figure style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="img/${s[0]}.jpg" alt="Storyboard scene ${i+1}: ${s[1]}" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%"><p class="kick">Scene ${i+1}</p><h3 style="color:#fff">${s[1]}</h3><p class="small">${s[2]}</p></figure>`).join('');
+/* objectives funnel */
+const FN=[['Channel micro-conversions','Views, clicks, “Avísame” sign-ups',100],['Website / app visits','Arrivals from every channel',86],['Product page views','People who see the TINTIQ set',72],['Add to basket','Intent to buy',58],['Checkout start','Ready to pay',46],['Order','The primary conversion',36]];
+$('#funnel').innerHTML+=FN.map((f,i)=>`<div class="fr"><b>${i+1}</b><div style="width:${f[2]}%;background:${i==5?'#E0115F':i%2?'#0E0A0B':'#F8D6E1'};color:${i%2||i==5?'#fff':'#0E0A0B'}">${f[0]}<span>${f[1]}</span></div></div>`).join('');
+/* journey + what we leave out */
+const J=[['1 Awareness','Instagram & TikTok','They bring few visits today (about 4% and 0% of social visits), but they create awareness, interest and electronic word-of-mouth at launch.','Reach, views, saves, shares'],['2 Consideration','Search · YouTube · Referrals','Organic search leads visits and paid search is the largest paid source. YouTube already brings 77% of social visits and suits tutorials. Vogue.es features add social proof and credibility.','Branded vs non-branded clicks, watch time, referral visits'],['3 Conversion','Website & App','Where browsing and purchasing happen, mostly on mobile.','Add to basket, checkout, orders'],['4 Loyalty','Email & UGC','Email is owned and low-cost, with 263K visits to retarget. Reviews and user content reassure the next buyer.','Repeat purchase, reviews, email clicks'],['Left out','Facebook, WhatsApp & coupon sites','Facebook and WhatsApp are the weakest social channels (3.43% and 0.66% of social visits) and less relevant to Lucía. Coupon sites bring discount-led traffic that may dilute premium positioning.','Not prioritised']];
+$('#jt').innerHTML=J.map(j=>`<button>${j[0]}</button>`).join('');
+function showJ(i){const j=J[i],out=i==4;$('#jcard').className='box'+(out?' k':'');$('#jcard').innerHTML=`<p class="kick">${out?'Deliberately not prioritised':'Stage '+(i+1)+' of 4 · '+j[0].slice(2)}</p><h3 style="font-family:'Bodoni Moda',serif;font-size:32px">${j[1].replace('&','&amp;')}</h3><p>${j[2]}</p><p class="small" style="margin-top:auto">${out?'':'<b>Watch:</b> '+j[3]}</p><div style="display:flex;gap:4px">${J.slice(0,4).map((_,k)=>`<i style="flex:1;height:5px;background:${out?'#4A3E43':k<=i?'#E0115F':'#E4DCDF'}"></i>`).join('')}</div>`;$$('#jt button').forEach((b,k)=>b.classList.toggle('on',k==i))}
 $$('#jt button').forEach((b,i)=>b.onclick=()=>showJ(i));showJ(0);
-/* funnel */
-const F=[['Visits to TINTIQ',0],['Product page views',60],['Add to basket',12],['Checkout start',55],['Order',70]];const base=100000;
-$('#fsl').innerHTML=`<p class="kick">Adjust the step rates</p>`+F.slice(1).map((f,i)=>`<label class="small" style="display:grid;grid-template-columns:1fr 48px;gap:6px;align-items:center;color:var(--ink)">${f[0]}<b id="fl${i}" style="text-align:right"></b><input type="range" min="1" max="100" value="${f[1]}" id="fr${i}" style="grid-column:1/-1;accent-color:#E0115F;height:26px"></label>`).join('');
-function drawF(){let n=base;const rows=[[F[0][0],n,'']];F.slice(1).forEach((f,i)=>{const r=+$('#fr'+i).value;$('#fl'+i).textContent=r+'%';n=n*r/100;rows.push([f[0],n,r+'% of previous step'])});
-$('#funnel').innerHTML=`<p class="small">Channel micro-conversions → web / app visits → page views → basket → checkout → order</p>`+rows.map((r,i)=>`<div style="display:flex;justify-content:center"><div style="width:${Math.max(r[1]/base*100,40)}%;background:${i==4?'#E0115F':i%2?'#0E0A0B':'#F8D6E1'};color:${i%2||i==4?'#fff':'#0E0A0B'};padding:11px 14px;text-align:center;transition:width .4s"><b style="font-size:18px">${Math.round(r[1]).toLocaleString('en')}</b> <span style="font-size:13.5px">${r[0]}</span></div></div>${r[2]?`<p class="small" style="text-align:center;font-size:12.5px">${r[2]}</p>`:''}`).join('');$('#ford').textContent=Math.round(n).toLocaleString('en')}
-$$('#fsl input').forEach(x=>x.oninput=drawF);drawF();
-/* leads */
-const L=[['Instagram','Impressions, reach, saves, shares','Is the launch creating awareness and intent?',1],['TikTok','Video views, profile-to-link clicks','Do short demos turn viewers into leads?',1],['Search','Branded vs non-branded clicks, keyword rankings','Do Sephora fans and new need-based searchers find the page?',0],['YouTube','Views, watch time, clicks to product page','Do tutorials and reviews drive visits?',1],['Referrals','Referral visits, referring domains','Which existing and new sites send visitors?',0],['Email','Avísame sign-ups, open rate, click rate','Does our own audience respond to the launch?',1]];
-$('#lead').innerHTML=L.map((l,i)=>`<div class="box ${i==3?'k':i==5?'r':''} an${i>2?'2':''}"><p class="kick" ${i==3?'style="color:#FF5C95"':''}>${l[0]}${l[3]?' · UTM':''}</p><h3>${l[1]}</h3><p class="small">${l[2]}</p></div>`).join('');
-/* website */
-const Wt=[['Reach & engagement','Are people finding the launch, and are they interested?',[['Visits and unique visitors','Reach of the campaign'],['Visit duration','Interest in the product page'],['Pages per visit','Depth of exploration'],['Bounce by source','Message-to-page match']]],['Media efficiency','Is paid media worth the money?',[['Click-through rate by channel','Creative and audience relevance'],['Cost per click & cost per acquisition','Cost efficiency of media'],['Return on ad spend','Which media to scale or cut']]],['Purchase funnel','Where do we lose the sale?',[['Cart abandonment rate','Intent lost'],['Checkout abandonment rate','Checkout friction'],['Orders and revenue','Completed purchases']]],['Trust & positioning','Do people believe in the product and the brand?',[['Average rating and review count','Consumer satisfaction'],['Traffic share vs rivals','Competitive momentum']]]];
-$('#wt').innerHTML=Wt.map(w=>`<button>${w[0].replace('&','&amp;')}</button>`).join('');
-function showW(i){const w=Wt[i];$('#wcard').innerHTML=`<h3 style="font-family:'Bodoni Moda',serif;font-size:28px;color:#fff">${w[1]}</h3>`+w[2].map(m=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #33282C"><b>${m[0].replace('&','&amp;')}</b><span class="small">${m[1]}</span></div>`).join('');$$('#wt button').forEach((b,k)=>b.classList.toggle('on',k==i))}
-$$('#wt button').forEach((b,i)=>b.onclick=()=>showW(i));showW(0);
 /* heuristics */
 const H=[['4 · Consistency',3,'“Solo en Sephora” filter shows other products; conflicting basket messages','QA filters and basket messages','Error-view rate'],['6 · Recognition',2,'Language selector hard to find','Visible language selector','Bounce by language'],['7 · Flexibility',3,'Account required before checkout','Guest checkout','Checkout completion'],['8 · Minimalism',3,'Too many promo banners during checkout','Fewer checkout banners','Upsell vs order rate'],['9 · Error recovery',2,'Trustpilot complaints about delivery updates','Live delivery status','Support contacts']];
 $('#ht').innerHTML=`<tr><th>Heuristic</th><th>Score</th><th>What we found</th><th>Launch action</th><th>Metric</th></tr>`+H.map(h=>`<tr><td><b>${h[0]}</b></td><td style="white-space:nowrap"><div class="sc">${[1,2,3,4,5].map(k=>`<i class="${k<=h[1]?'f':''}"></i>`).join('')}</div><span class="small">${h[1]}/5</span></td><td class="small">${h[2]}</td><td><b>${h[3]}</b></td><td>${h[4]}</td></tr>`).join('');
-/* A/B */
-const AB=[['Guest vs account-first checkout','If shoppers can buy without an account, checkout completion rises.'],['Fewer vs more checkout banners','If checkout shows fewer banners, more baskets become orders.'],['Minis imagery vs bottle imagery','If the page shows minis, the set feels easier to try and add-to-bag rises.'],['Language selector placement','If the selector is visible, bounce falls for non-Spanish speakers.']];
-$('#ab').innerHTML=AB.map(a=>`<button class="abt" aria-expanded="false"><b>${a[0]}</b><span>Hypothesis: ${a[1]}</span></button>`).join('');
-$$('.abt').forEach(b=>b.onclick=()=>{b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'))});
-/* keywords */
-const K={'Branded':['Sephora adaptive makeup set','Sephora TINTIQ set'],'Product-led':['Makeup set that adapts to your skin tone','Adaptive makeup kit','Makeup for my skin tone'],'Problem-led':['How to find my foundation shade','Makeup for cool / warm / neutral undertones','Best makeup for my skin tone']};
-$('#kt').innerHTML=Object.keys(K).map(k=>`<button>${k}</button>`).join('');
-function showK(k){$('#kw').innerHTML=K[k].map(w=>`<span class="kw">${w}</span>`).join('');$$('#kt button').forEach(b=>b.classList.toggle('on',b.textContent==k))}
-$$('#kt button').forEach(b=>b.onclick=()=>showK(b.textContent));showK('Problem-led');
-bars($('#rb'),[['Rhode',881,0,'+881%'],['Charlotte Tilbury',471,0,'+471%'],['Byoma',3,1,'+3%'],['Sol de Janeiro',0,1,'−32%'],['Huda Beauty',0,1,'−45%']],900);
+/* leads */
+const L=[['Instagram','Impressions, reach, saves, shares','Is the launch creating awareness and intent?',1],['TikTok','Video views, profile-to-link clicks','Do short demos turn viewers into leads?',1],['Search','Branded vs non-branded clicks, keyword rankings','Do Sephora fans and new need-based searchers find the page?',0],['YouTube','Views, watch time, clicks to product page','Do tutorials and reviews drive visits?',1],['Referrals','Referral visits, referring domains','Which existing and new sites send visitors?',0],['Email','Avísame sign-ups, open rate, click rate','Does our own audience respond to the launch?',1]];
+$('#lead').innerHTML=L.map((l,i)=>`<div class="box ${i==3?'k':i==5?'r':''}"><p class="kick">${l[0]}${l[3]?' · UTM':''}</p><h3>${l[1]}</h3><p class="small">${l[2]}</p></div>`).join('');
+/* website */
+const Wt=[['Reach & engagement','Are people finding the launch, and are they interested?',[['Visits and unique visitors','Reach of the campaign'],['Visit duration','Interest in the product page'],['Pages per visit','Depth of exploration'],['Bounce by source','Message-to-page match']]],['Media efficiency','Is paid media worth the money?',[['Click-through rate by channel','Creative and audience relevance'],['Cost per click & cost per acquisition','Cost efficiency of media'],['Return on ad spend','Which media to scale or cut']]],['Purchase funnel','Where do we lose the sale?',[['Cart abandonment rate','Intent lost'],['Checkout abandonment rate','Checkout friction'],['Orders and revenue','Completed purchases']]],['Trust & positioning','Do people believe in the product and the brand?',[['Average rating and review count','Consumer satisfaction'],['Traffic share vs rivals','Competitive momentum']]]];
+$('#wt').innerHTML=Wt.map(w=>`<button>${w[0].replace('&','&amp;')}</button>`).join('');
+function showW(i){const w=Wt[i];$('#wcard').innerHTML=`<p class="kick">Question ${i+1} of 4</p><h3 style="font-family:'Bodoni Moda',serif;font-size:32px;color:#fff">${w[1]}</h3><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;margin-top:8px"><p class="kick" style="padding:8px 0">KPI</p><p class="kick" style="padding:8px 0">What it tells us</p>`+w[2].map(m=>`<b style="padding:14px 0;border-top:1px solid #33282C;font-size:18px">${m[0].replace('&','&amp;')}</b><span class="small" style="padding:14px 0;border-top:1px solid #33282C;font-size:16px">${m[1]}</span>`).join('')+'</div>';$$('#wt button').forEach((b,k)=>b.classList.toggle('on',k==i))}
+$$('#wt button').forEach((b,i)=>b.onclick=()=>showW(i));showW(0);
 /* decisions */
 const D=[['High reach, low CTR','Test the opening scene and the campaign CTA','People see the film but don’t click: the hook or the call to action is not working.'],['High clicks, low engagement','Check mobile speed and ad-to-page consistency','People arrive but leave: the page is slow or doesn’t match the ad.'],['High basket, low purchase rate','Investigate checkout friction and delivery costs','Intent is there, but something at checkout stops the order.'],['High CPA, low ROAS','Review channel costs and reallocate budget','A channel costs more than it brings back.']];
 $('#dec').innerHTML=D.map(d=>`<button class="dbtn">${d[0]}</button>`).join('');
 function showD(i){$('#dact').textContent=D[i][1];$('#dwhy').textContent=D[i][2];$$('.dbtn').forEach((b,k)=>b.classList.toggle('on',k==i))}
 $$('.dbtn').forEach((b,i)=>b.onclick=()=>showD(i));showD(0);
-/* keyboard steps: every interactive state is reachable with the arrow keys */
+/* keyboard steps */
 const click=sel=>i=>{const b=$$(sel)[i];if(b)b.click()};
-const custom=[
- ['#vt',2,click('#vt button')],
- ['#et',3,click('#et button')],
- ['#pt',5,click('#pt button')],
- ['#jt',4,click('#jt button')],
- ['#funnel',4,i=>{const pre=[[60,12,55,70],[75,12,55,70],[75,18,55,70],[75,18,70,80]][i];pre.forEach((v,k)=>{animTo($('#fr'+k),v)})}],
- ['#wt',4,click('#wt button')],
- ['#ab',5,i=>$$('#ab .abt').forEach((b,k)=>{const o=k<i;b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})],
- ['#kt',3,click('#kt button')],
- ['#dec',4,click('.dbtn')]
-];
-function animTo(inp,v){const s=+inp.value,t0=performance.now();cancelAnimationFrame(inp.raf);const st=now=>{const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3);inp.value=Math.round(s+(v-s)*e);drawF();if(p<1)inp.raf=requestAnimationFrame(st)};inp.raf=requestAnimationFrame(st)}
-/* generic reveals on slides without their own interaction */
-const fragSel={'Executive summary':'.g3>.box','Strategic diagnosis':'.g2>.box','Consumer insight':'.g3>.box','Planned A/B tests':null};
+const custom=[['#et',3,click('#et button')],['#jt',5,click('#jt button')],['#wt',4,click('#wt button')],['#dec',4,click('.dbtn')]];
+const frags=[['#story','#story>figure'],['#funnel','#funnel .fr'],['#ht','#ht tr:not(:first-child)'],['#lead','#lead>.box'],['.tsa','.tsa>.box']];
 slides.forEach(s=>{const c=custom.find(c=>s.querySelector(c[0]));if(c){s.st={n:c[1],f:c[2]};return}
- let fr=[];const st=s.querySelector('#story');if(st)fr=[...st.children];
- else if(s.querySelector('#lead'))fr=[...s.querySelector('#lead').children];
- else{const k=s.querySelector('.kick');const key=k&&Object.keys(fragSel).find(x=>k.textContent.includes(x));if(key&&fragSel[key])fr=[...s.querySelectorAll(fragSel[key])]}
- if(s.querySelector('#ht'))fr=[...s.querySelectorAll('#ht tr')].slice(1);
- if(fr.length){fr.forEach(f=>{f.classList.remove('an','an2','an3');f.classList.add('frag')});s.st={n:fr.length+1,f:i=>fr.forEach((f,k)=>f.classList.toggle('vis',k<i)),frag:1}}});
-/* navigation */
+ const fg=frags.find(f=>s.querySelector(f[0]));if(!fg)return;const fr=[...s.querySelectorAll(fg[1])];fr.forEach(f=>{f.classList.remove('an','an2','an3');f.classList.add('frag')});
+ s.st={n:fr.length+1,f:i=>fr.forEach((f,k)=>f.classList.toggle('vis',k<i))}});
 let cur=-1,step=0;
 function setStep(i){const s=slides[cur];step=i;if(s.st)s.st.f(i);drawSteps()}
 function drawSteps(){const s=slides[cur],n=s.st?s.st.n:0;$('#steps').innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k<=step?'on':''}"></i>`).join(''):'';$('#hint').textContent=n>1&&step<n-1?'→ next point':'→ next slide'}
@@ -532,16 +439,15 @@ function show(i,dir,atEnd){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)
  $('#cnt').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;$('#pb').style.width=((i+1)/slides.length*100)+'%';$('#ntxt').textContent=s.dataset.n||'';$('#secname').textContent=s.dataset.s;$('.top').style.color=s.matches('.dark,.rosebg')?'#fff':'#0E0A0B';
  s.querySelectorAll('.f').forEach(f=>{f.style.width='0';setTimeout(()=>f.style.width=f.dataset.w+'%',350)});
  s.querySelectorAll('.an,.an2,.an3,.dn').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
- setTimeout(()=>{s.querySelectorAll('.num,.cu').forEach(n=>{if(n.id!=='ford')countUp(n)});s.querySelectorAll('.bar b').forEach(b=>countUp(b,0,900));if(s.querySelector('#vfig'))drawV();if(s.querySelector('#pm'))drawPM();if(s.querySelector('#funnel')){drawF();s.querySelectorAll('#funnel b').forEach(b=>countUp(b,1,1000));countUp($('#ford'),1,1200)}},250);
+ setTimeout(()=>{s.querySelectorAll('.num,.cu').forEach(n=>countUp(n));s.querySelectorAll('.bar b').forEach(b=>countUp(b,0,900));if(s.querySelector('#vfig'))drawV(1)},250);
  setStep(s.st&&atEnd?s.st.n-1:0);
  if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1))}
 function next(){const s=slides[cur];if(s.st&&step<s.st.n-1)setStep(step+1);else show(cur+1,1,false)}
 function prev(){const s=slides[cur];if(s.st&&step>0)setStep(step-1);else show(cur-1,-1,true)}
-/* keep mouse clicks in sync with the step counter */
-custom.forEach(c=>{const el=$(c[0]);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const list=[...el.querySelectorAll('button')];const k=list.indexOf(b);if(k>-1&&c[0]!=='#ab'){step=k;drawSteps()}})});
+custom.forEach(c=>{const el=$(c[0]);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=[...el.querySelectorAll('button')].indexOf(b);if(k>-1){step=k;drawSteps()}})});
 $('#prev').onclick=prev;$('#next').onclick=next;
 const tn=()=>{const on=$('#notes').classList.toggle('on');$('#nt').classList.toggle('on',on);$('#nt').setAttribute('aria-pressed',on)};$('#nt').onclick=tn;
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.key.startsWith('Arrow'))e.target.blur();
+addEventListener('keydown',e=>{
  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
  else if(e.key=='Home'){e.preventDefault();show(0,-1)}else if(e.key=='End'){e.preventDefault();show(slides.length-1,1)}
@@ -550,7 +456,6 @@ let tx=null;deck.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passi
 addEventListener('hashchange',()=>{const h=/^#s(\d+)$/.exec(location.hash);if(h)show(Math.min(+h[1],slides.length)-1,1,false)});
 const m=/^#s(\d+)$/.exec(location.hash);
 show(m?Math.min(+m[1],slides.length)-1:0,1,false);
-deck.focus&&document.body.focus();
 }
 </script>
 </body>
