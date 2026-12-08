@@ -127,16 +127,22 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 </section>
 
 <!-- 4 AUDIT: SOURCES -->
-<section class="slide" data-s="Context" data-n="Where does traffic come from? Organic search leads with 2.68 million visits, then direct and paid search. Social is tiny, 3.18% of traffic, and three quarters of it comes from YouTube. 70% of search traffic is branded: people already know Sephora, but the launch must also win need-based, non-branded searches.">
+<section class="slide" data-s="Context" data-n="Where does traffic come from? Organic search leads with 2.68 million visits, then direct and paid search. Social is tiny: 3.18% of traffic, the two flat lines at the bottom of the chart, Social Organic and Social Paid, and three quarters of it comes from YouTube. 70% of search traffic is branded: people already know Sephora, but the launch must also win need-based, non-branded searches.">
 <div class="in">
 <p class="kick">Audit · Traffic sources</p>
 <h2>Search leads. <i>Social barely converts.</i></h2>
-<div class="g g2">
-<div class="box"><h3>Visits by channel, Aug–Oct</h3><div id="chbars"></div></div>
-<div class="box"><h3>Social visits by platform</h3><div id="sobars"></div>
-<div class="g g2" style="margin-top:8px"><div class="box k"><span class="num c">3.18%</span><p class="small">of all traffic is social</p></div><div class="box r"><span class="num">70.09%</span><p class="small">of search traffic is branded</p></div></div></div>
+<div class="g" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box" style="padding:14px 16px"><h3>Visits by channel over time, Aug–Oct <span class="small" style="font-weight:400">(Similarweb)</span></h3>
+<img src="img/channels.png" alt="Similarweb chart of weekly visits by channel, August to October: Search Organic 2.68M, Direct 1.670M, Search Paid 1.328M, Display Ads 1.055M, Email 263,196, Referrals 208,738, Affiliates 171,817, Social Paid 171,050, Social Organic 139,668, Gen AI 43,487" style="width:100%;height:auto;display:block;margin-top:4px"></div>
+<div class="box r" style="flex-direction:row;align-items:center;gap:18px"><span class="num">70.09%</span><p class="small">of search traffic is branded: people search for Sephora by name.</p></div>
 </div>
-<p class="cap">Source: Similarweb (A10, A11, A15). Reddit and Instagram shares approximate.</p>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box k"><span class="num c">3.18%</span><p class="small">of all traffic is social: the two flat lines at the bottom of the chart, <b style="color:#fff">Social Organic (139,668)</b> and <b style="color:#fff">Social Paid (171,050)</b>.</p></div>
+<div class="box"><h3>Social visits by platform</h3><div id="sobars"></div></div>
+</div>
+</div>
+<p class="cap">Source: Similarweb, Sephora.es, Aug–Oct 2026 (A10, A11, A15). Reddit and Instagram shares approximate.</p>
 </div>
 </section>
 
@@ -395,7 +401,6 @@ const vro=new ResizeObserver(()=>drawV(0));vro.observe(vs);
 const E={b:[[['Sephora',48.5,0,'48.5%'],['Industry avg.',43.39,1,'43.39%']],60,'Lower is better: Sephora’s bounce is about 5 points above the industry.'],d:[[['Sephora',141,0,'2:21'],['Industry avg.',214,1,'3:34']],230,'Visits are 1 min 13 s shorter than the beauty industry average.'],p:[[['Sephora',4.17,0,'4.17'],['Industry avg.',4.96,1,'4.96']],5.5,'Fewer pages explored: a sign of navigation friction or weak trust signals.']};
 function drawE(k){bars($('#ebars'),E[k][0],E[k][1]);$('#ecap').textContent=E[k][2]}
 $$('#et button').forEach(b=>b.onclick=()=>{$$('#et button').forEach(x=>x.classList.toggle('on',x==b));drawE(b.dataset.k)});drawE('b');
-bars($('#chbars'),[['Organic search',2.68,0,'2.68M'],['Direct',1.67,0,'1.67M'],['Paid search',1.33,0,'1.33M'],['Display',1.06,1,'1.06M'],['Email',.26,1,'0.26M'],['Referrals',.21,1,'0.21M'],['Gen AI',.043,1,'43.5K']],2.8);
 bars($('#sobars'),[['YouTube',76.5,0,'76.5%'],['Reddit',8,1,'~8%'],['Pinterest',7.06,1,'7.06%'],['Instagram',4,1,'~4%'],['Facebook',3.43,1,'3.43%'],['WhatsApp',.66,1,'0.66%']],80);
 /* storyboard */
 const S=[['arrival','Ava arrives in Barcelona','Ava travels to Barcelona to spend the weekend with her sister. Hugs at the door, dinner already booked.'],['problem','The problem','Ava forgot her makeup. Shops are closed. “Your foundation won’t match me!”'],['twist','The twist','Her sister smiles: “Try mine, TINTIQ.” Same kit, separate clean applicators.'],['reveal','The reveal','Ava and her sister: two complexions, two individual looks. They head out into Barcelona arm in arm.']];
